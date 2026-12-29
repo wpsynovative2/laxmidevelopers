@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd, laxmiHeightsSchema } from "@/components/JsonLd";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { AutoEnquiry } from "@/components/projects/AutoEnquiry";
 import { PlanGallery } from "@/components/projects/PlanGallery";
 import { SectionNav } from "@/components/projects/SectionNav";
 import { StatusBadge } from "@/components/projects/StatusBadge";
@@ -20,7 +19,7 @@ import { laxmiHeights as lh } from "@/lib/laxmi-heights";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Laxmi Heights — Ongoing in Bhandup West",
+  title: "Laxmi Heights — Ongoing In Bhandup West",
   description:
     "Laxmi Heights, a project by Laxmi Developers: an ongoing residential tower on Bhatti Pada Road, Bhandup West, Mumbai. 1, 2 and 3 BHK homes from 319 to 666 sq.ft. carpet, with terrace-level amenities.",
 };
@@ -29,11 +28,6 @@ export default function LaxmiHeightsPage() {
   return (
     <>
       <JsonLd data={laxmiHeightsSchema} />
-      <AutoEnquiry
-        storageKey="lh-auto-enquiry-shown"
-        project={lh.name}
-        source="Laxmi Heights auto popup"
-      />
 
       {/* ----------------------------------------------------------------- Hero */}
       <Band tone="forest" pad="lg">
@@ -70,9 +64,9 @@ export default function LaxmiHeightsPage() {
                   <Image
                     src="/media/logo-mark.png"
                     alt=""
-                    width={939}
-                    height={662}
-                    className="h-4 w-auto"
+                    width={720}
+                    height={421}
+                    className="h-3.5 w-auto"
                   />
                 </span>
                 <span className="text-[0.72rem] tracking-[0.14em] text-cream-200/75 uppercase">
@@ -175,7 +169,7 @@ export default function LaxmiHeightsPage() {
       <SectionNav sections={lh.sections} projectName={lh.name} />
 
       {/* ------------------------------------------------------------- Overview */}
-      <Section id="overview" spacing="lg" className="scroll-mt-32">
+      <Section id="overview" spacing="lg" className="scroll-mt-32 overflow-x-clip">
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading
@@ -565,7 +559,7 @@ export default function LaxmiHeightsPage() {
               />
               <span className="relative p-7">
                 <span className="flex items-center gap-2 font-display text-lg text-cream-50">
-                  Open in Maps
+                  Open In Maps
                   <Icon
                     name="arrowUpRight"
                     className="size-4 text-gold-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -643,9 +637,9 @@ export default function LaxmiHeightsPage() {
                   <Image
                     src="/media/logo-mark.png"
                     alt=""
-                    width={939}
-                    height={662}
-                    className="h-8 w-auto"
+                    width={720}
+                    height={421}
+                    className="h-12 w-auto"
                   />
                   <span className="font-display text-xl text-ink-900">
                     {site.name}

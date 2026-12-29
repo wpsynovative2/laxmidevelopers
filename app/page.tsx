@@ -4,6 +4,7 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Band, Section } from "@/components/sections/Band";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { ReraSection } from "@/components/sections/ReraSection";
 import { TrustMarquee } from "@/components/sections/TrustMarquee";
 import { ArchFrame, Blob, DotGrid, EyebrowMark } from "@/components/ui/Decor";
 import { CtaButton } from "@/components/ui/CtaButton";
@@ -100,9 +101,9 @@ export default function HomePage() {
             half the logo on the wall behind him.
           */}
           <Reveal delay={200} className="relative">
-            <div className="relative mx-auto aspect-[1672/941] w-full overflow-hidden rounded-[1.5rem] shadow-2xl shadow-forest-950/40 ring-1 ring-cream-200/15">
+            <div className="relative mx-auto aspect-[1600/901] w-full overflow-hidden rounded-[1.5rem] shadow-2xl shadow-forest-950/40 ring-1 ring-cream-200/15">
               <Image
-                src="/media/founder-office.webp"
+                src="/media/founder-reception.webp"
                 alt="Nilesh Gavad, founder of Laxmi Developers, at the office reception"
                 fill
                 priority
@@ -168,6 +169,9 @@ export default function HomePage() {
           ))}
         </div>
       </Section>
+
+      {/* ------------------------------------------------------------ MahaRERA */}
+      <ReraSection />
 
       {/* --------------------------------------------------------------- About */}
       <Section spacing="lg">

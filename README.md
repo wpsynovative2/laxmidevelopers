@@ -124,10 +124,11 @@ Everything editable lives in `lib/` — no copy is hard-coded in components.
 
 All are marked `PLACEHOLDER` in the source:
 
-- `site.phone` / `site.phoneHref` / `site.whatsapp` in `lib/site.ts` — the live site
-  shows `+91 9876543210`.
+- `socialLinks` in `lib/site.ts` — every entry except WhatsApp opens the network's
+  home page. Replace each `href` with the company's own profile URL.
 - `laxmiHeights.rera` in `lib/laxmi-heights.ts` — the live site shows
-  `MAHARERA Regn. No. P123XXXXXXXX`.
+  `MAHARERA Regn. No. P123XXXXXXXX`. The home page MahaRERA section leaves the number
+  out until this is replaced, then shows it by itself.
 - **`lib/testimonials.ts`** — the live site publishes no testimonials, so the three
   quotes on the home page are invented stand-ins that show the layout. Replace them
   with real, attributable quotes you have permission to publish, **or empty the
@@ -164,6 +165,9 @@ resizes and re-encodes them into `public/media/` as WebP (~4.8 MB total), which 
 what the site actually ships. Add a job to `scripts/optimize-images.mjs` to bring a
 new render in.
 
+The founder portrait on `/about` is the exception: `node scripts/cutout-founder.mjs`
+removes its flat studio background and writes `founder-cutout.webp`.
+
 `Intro-video.mp4` in `assets/source-images/` is the source for the splash below;
 `npm run intro` cuts it down. `LAXMI DEVELOPERS 01.mp4` is a byte-identical copy of
 it and is unused.
@@ -182,8 +186,8 @@ the first **6 seconds** of the brand film, once, then fades out.
   the inline script in the root layout sets `data-intro="play"` on `<html>`. Hidden
   is the safe default: if that script never runs, nobody is trapped behind a video
   they cannot dismiss.
-- **Skippable four ways** — the Skip button (which takes focus on open), Escape,
-  clicking anywhere, or just waiting.
+- **No visible controls.** It closes itself when the clip ends; Escape or a click
+  anywhere still closes it early.
 - **Never shown** to anyone with `prefers-reduced-motion: reduce`, or without
   JavaScript. Neither downloads the clip either: `preload="none"` means a hidden
   overlay costs no bandwidth.
@@ -195,6 +199,20 @@ the first **6 seconds** of the brand film, once, then fades out.
 To change the length, edit `DURATION` in
 [`scripts/make-intro.mjs`](scripts/make-intro.mjs) and `PLAY_SECONDS` in the
 component, then re-run `npm run intro`.
+
+## Automatic popups
+
+Two popups open by themselves, **once each per visit**
+([`components/modals/AutoPopups.tsx`](components/modals/AutoPopups.tsx)):
+
+1. **The enquiry form**, one second after the intro splash closes (or after load,
+   when the splash does not play), on whichever page the visitor lands. A project's
+   own page pre-selects that project. Leads are recorded with the source "Auto popup".
+2. **"Contact Us Now"**, ten seconds after the first is closed: call and WhatsApp
+   buttons plus phone, email and address. It waits while someone is filling in a form.
+
+The delays are the two constants at the top of that file. `sessionStorage` stops the
+popups repeating; swap it for `localStorage` to show them once *ever*.
 
 ## Design system
 

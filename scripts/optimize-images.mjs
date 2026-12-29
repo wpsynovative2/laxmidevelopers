@@ -28,6 +28,7 @@ const jobs = [
   // --- People / company ----------------------------------------------------
   { src: "Nilesh Sir My version.png", out: "founder-portrait", width: 900 },
   { src: "Hero_one.png", out: "founder-office", width: 1800 },
+  { src: "About us image.jpeg", out: "founder-reception", width: 1800 },
   { src: "Smart Construction Technology.png", out: "team-planning", width: 1400 },
   { src: "Akhilesh Bhai Laxmi Developers revised.png", out: "team-alt", width: 1200 },
   { src: "Nilesh Gawad img 5.png", out: "founder-alt-1", width: 1200 },

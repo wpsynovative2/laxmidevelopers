@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { FloatingCta } from "@/components/layout/FloatingCta";
 import { IntroVideo } from "@/components/layout/IntroVideo";
+import { AutoPopups } from "@/components/modals/AutoPopups";
 import { ModalProvider } from "@/components/modals/ModalProvider";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <FloatingCta />
+          <AutoPopups />
         </ModalProvider>
       </body>
     </html>

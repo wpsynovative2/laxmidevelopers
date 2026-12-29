@@ -52,7 +52,7 @@ export default function AboutPage() {
             />
             <ArchFrame className="aspect-4/5 w-full max-w-sm">
               <Image
-                src="/media/CEO-Image.png"
+                src="/media/founder-cutout.webp"
                 alt="Nilesh Gavad, founder of Laxmi Developers"
                 fill
                 priority

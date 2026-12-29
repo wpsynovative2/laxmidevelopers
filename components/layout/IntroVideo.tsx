@@ -21,6 +21,9 @@ const FADE_MS = 500;
  */
 export const INTRO_KEY = "ld-intro-seen";
 
+/** Fired on `window` when the splash closes, so the enquiry popup can follow it. */
+export const INTRO_DONE_EVENT = "ld-intro-done";
+
 /**
  * One-time full-screen intro splash.
  *
@@ -36,7 +39,6 @@ export function IntroVideo() {
   const [gone, setGone] = useState(false);
   const [fading, setFading] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
   const closedRef = useRef(false);
 
   const dismiss = useCallback(() => {
@@ -52,6 +54,7 @@ export function IntroVideo() {
     // script picks the key up on the next page load, which is when it matters.
     delete document.body.dataset.introOpen;
     setFading(true);
+    window.dispatchEvent(new Event(INTRO_DONE_EVENT));
     window.setTimeout(() => setGone(true), FADE_MS);
   }, []);
 
@@ -67,9 +70,6 @@ export function IntroVideo() {
     }
 
     document.body.dataset.introOpen = "true";
-    // Land the keyboard on the only control the splash offers.
-    const restoreTo = document.activeElement as HTMLElement | null;
-    skipRef.current?.focus();
 
     // Autoplay can still be refused (data saver, or a policy we cannot detect).
     // Dismissing on refusal means a block never leaves a frozen poster on screen.
@@ -87,7 +87,6 @@ export function IntroVideo() {
       window.clearTimeout(timer);
       document.removeEventListener("keydown", onKeyDown);
       delete document.body.dataset.introOpen;
-      restoreTo?.focus?.();
     };
   }, [dismiss]);
 
@@ -95,12 +94,8 @@ export function IntroVideo() {
 
   return (
     <div
-      // Deliberately a plain element. `aria-hidden` would drop the Skip button
-      // out of the accessibility tree while leaving it tabbable — a focusable
-      // control nobody can be told about. `role="dialog"` + `aria-modal` would
-      // be the other overreach: it claims a modality this does not enforce (no
-      // focus trap), and would collide with the real enquiry and legal dialogs.
-      // So: an ordinary overlay whose only control is an announced button.
+      // No visible controls: the clip dismisses itself after PLAY_SECONDS. A click
+      // anywhere or Escape still closes it early.
       data-intro-overlay=""
       data-state={fading ? "out" : "in"}
       className="fixed inset-0 z-200 flex items-center justify-center bg-forest-950"
@@ -123,15 +118,6 @@ export function IntroVideo() {
         <source src="/media/intro.webm" type="video/webm" />
         <source src="/media/intro.mp4" type="video/mp4" />
       </video>
-
-      <button
-        ref={skipRef}
-        type="button"
-        onClick={dismiss}
-        className="absolute right-5 bottom-5 rounded-full border border-cream-200/40 bg-forest-950/80 px-5 py-2.5 text-[0.8rem] font-semibold text-cream-100 backdrop-blur-sm transition-colors duration-300 hover:border-gold-500/60 hover:text-gold-400 sm:right-8 sm:bottom-8"
-      >
-        Skip intro
-      </button>
     </div>
   );
 }

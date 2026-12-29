@@ -9,6 +9,8 @@ export const laxmiHeights = {
   location: "Bhatti Pada Road, Bhandup West, Mumbai 400078",
   /** PLACEHOLDER — the live site still shows a masked number. */
   rera: "MAHARERA Regn. No. P123XXXXXXXX",
+  /** Official register page — the address inside the MahaRERA QR code. */
+  reraUrl: "https://maharerait.maharashtra.gov.in/project/view/67381",
 
   hero: {
     eyebrow: "Ongoing · Bhandup West",

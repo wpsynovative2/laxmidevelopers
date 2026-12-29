@@ -83,6 +83,20 @@ body {
   overflow-x: clip;
 }
 
+/* House style: every word in a heading starts with a capital. Kept in the base
+   layer so a heading can still opt out with a utility (`uppercase`, `normal-case`). */
+@layer base {
+  h1, h2, h3, h4, h5, h6 { text-transform: capitalize; }
+
+  /* Rosario draws old-style digits by default (they rise and dip). Contact
+     details use its plain, even-height ones so a phone number reads cleanly. */
+  a[href^="tel:"],
+  input[type="tel"],
+  a[href^="mailto:"],
+  a[href^="https://www.google.com/maps"],
+  address { font-variant-numeric: lining-nums; }
+}
+
 ::selection {
   background: var(--color-forest-700);
   color: #fff;

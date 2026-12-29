@@ -173,7 +173,7 @@ export default function ContactPage() {
                 <p className="text-[0.68rem] tracking-[0.18em] text-slate-muted uppercase">
                   Follow us
                 </p>
-                <ul className="mt-4 flex gap-2.5">
+                <ul className="mt-4 flex flex-wrap gap-1.5 sm:gap-2.5">
                   {socialLinks.map((social) => (
                     <li key={social.label}>
                       <a
@@ -181,9 +181,9 @@ export default function ContactPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
-                        className="flex size-10 items-center justify-center rounded-full border border-cream-300 bg-white text-ink-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-forest-700 hover:bg-forest-700 hover:text-cream-50"
+                        className="flex size-10 items-center justify-center rounded-full border border-cream-300 bg-white text-ink-700 transition-all sm:size-11 duration-300 hover:-translate-y-0.5 hover:border-forest-700 hover:bg-forest-700 hover:text-cream-50"
                       >
-                        <Icon name={social.icon} className="size-4" />
+                        <Icon name={social.icon} className="size-5.5" />
                       </a>
                     </li>
                   ))}

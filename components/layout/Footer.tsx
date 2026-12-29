@@ -50,12 +50,13 @@ export function Footer() {
       {/* Columns */}
       <div className="relative container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
-          <Image src="/media/logo-white.png" alt={site.name} width={939} height={662} className="h-14 w-auto" />
+          <Image src="/media/logo-white.png" alt={site.name} width={720} height={421} className="h-20 w-auto" />
           <p className="mt-5 max-w-sm text-[0.9rem] leading-relaxed text-cream-200/70">
             We are more than just a real estate company — we are committed to shaping communities and delivering spaces where life
             and business thrive. Our projects reflect a blend of modern design, superior quality and long-term value.
           </p>
-          <ul className="mt-6 flex gap-2.5">
+          {/* Sized so all seven fit on one row on phones, tablets and desktops. */}
+          <ul className="mt-6 flex flex-wrap gap-1.5 lg:gap-1 xl:gap-2.5">
             {socialLinks.map((s) => (
               <li key={s.label}>
                 <a
@@ -63,9 +64,9 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex size-9 items-center justify-center rounded-full border border-cream-200/20 text-cream-200/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500 hover:bg-gold-500 hover:text-ink-900"
+                  className="flex size-10 items-center justify-center rounded-full border border-cream-200/20 text-cream-200/80 transition-all lg:size-9.5 xl:size-11 duration-300 hover:-translate-y-0.5 hover:border-gold-500 hover:bg-gold-500 hover:text-ink-900"
                 >
-                  <Icon name={s.icon} className="size-4" />
+                  <Icon name={s.icon} className="size-5.5 lg:size-5 xl:size-5.5" />
                 </a>
               </li>
             ))}

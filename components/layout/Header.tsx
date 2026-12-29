@@ -65,10 +65,10 @@ export function Header() {
             <Image
               src="/media/logo-mark.png"
               alt={site.name}
-              width={939}
-              height={662}
+              width={720}
+              height={421}
               priority
-              className={`w-auto transition-[height] duration-300 ${scrolled ? "h-9 lg:h-10" : "h-10 lg:h-12"}`}
+              className={`w-auto transition-[height] duration-300 ${scrolled ? "h-12 lg:h-14" : "h-14 lg:h-18"}`}
             />
           </Link>
 

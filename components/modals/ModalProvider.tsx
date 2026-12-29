@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import type { LegalKey } from "@/lib/legal";
+import { ContactModal } from "./ContactModal";
 import { EnquiryModal } from "./EnquiryModal";
 import { LegalModal } from "./LegalModal";
 
@@ -15,9 +16,13 @@ export interface EnquiryOptions {
 }
 
 interface ModalContextValue {
+  /** True while any popup is showing. */
+  isOpen: boolean;
   openEnquiry: (options?: EnquiryOptions) => void;
   /** Opens the enquiry popup only if no other popup is showing (used for timed auto-open). */
   offerEnquiry: (options?: EnquiryOptions) => void;
+  /** Opens the "Contact Us Now" popup, again only if nothing else is showing. */
+  offerContact: () => void;
   openLegal: (key: LegalKey) => void;
   close: () => void;
 }
@@ -31,7 +36,7 @@ export function useModals() {
   return ctx;
 }
 
-type Active = { kind: "enquiry"; options: EnquiryOptions } | { kind: "legal"; key: LegalKey } | null;
+type Active = { kind: "enquiry"; options: EnquiryOptions } | { kind: "contact" } | { kind: "legal"; key: LegalKey } | null;
 
 export function ModalProvider({ children }: { children: ReactNode }) {
   const [active, setActive] = useState<Active>(null);
@@ -41,18 +46,21 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     (options: EnquiryOptions = {}) => setActive((current) => current ?? { kind: "enquiry", options }),
     [],
   );
+  const offerContact = useCallback(() => setActive((current) => current ?? { kind: "contact" }), []);
   const openLegal = useCallback((key: LegalKey) => setActive({ kind: "legal", key }), []);
   const close = useCallback(() => setActive(null), []);
 
+  const isOpen = active !== null;
   const value = useMemo(
-    () => ({ openEnquiry, offerEnquiry, openLegal, close }),
-    [openEnquiry, offerEnquiry, openLegal, close],
+    () => ({ isOpen, openEnquiry, offerEnquiry, offerContact, openLegal, close }),
+    [isOpen, openEnquiry, offerEnquiry, offerContact, openLegal, close],
   );
 
   return (
     <ModalContext value={value}>
       {children}
       <EnquiryModal open={active?.kind === "enquiry"} options={active?.kind === "enquiry" ? active.options : {}} onClose={close} />
+      <ContactModal open={active?.kind === "contact"} onClose={close} />
       <LegalModal open={active?.kind === "legal"} docKey={active?.kind === "legal" ? active.key : "privacy"} onClose={close} />
     </ModalContext>
   );
