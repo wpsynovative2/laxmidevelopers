@@ -19,6 +19,7 @@ npm run dev
 | `npm run dev`     | Dev server on <http://localhost:3000>                                    |
 | `npm run build`   | Static export to `out/`, then flattens the prefetch payloads (see below) |
 | `npm start`       | Serves `out/` on `$PORT` — for Node hosts only (see Deploying)           |
+| `node scripts/make-favicon.mjs` | Rebuilds the tab and home-screen icons in `app/` from the logo |
 | `npm run images`  | Regenerates `public/media/` from `assets/source-images/`                 |
 | `npm run intro`   | Re-cuts the intro splash clip (needs `ffmpeg` on PATH)                   |
 | `npm run lint`    | ESLint                                                                   |
@@ -250,6 +251,11 @@ disabled under `prefers-reduced-motion`, and the hidden state is scoped to a `.j
 class set before first paint so the page is fully readable without JavaScript.
 
 ## Notes on the build
+
+`npm run build` passes `--webpack`. Next 16 defaults to Turbopack, which runs PostCSS
+in a separate Node process; on Hostinger that process exits before Turbopack can
+connect to it and the build dies on `app/globals.css` ("node process exited before we
+could connect to it"). Webpack has no such step. `npm run dev` still uses Turbopack.
 
 `scripts/flatten-prefetch.mjs` runs after `next build`. Next 16 writes each route's
 prefetch payload to a nested directory (`out/about/__next.about/__PAGE__.txt`) but
